@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AtlasEdu AI — Learning, rooted in Morocco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1B18;
+    --sand:#F5EEE1;
+    --sand-dark:#E8DCC3;
+    --clay:#BF4E30;
+    --clay-dark:#9C3D24;
+    --indigo:#16233F;
+    --indigo-light:#233A63;
+    --gold:#D9A441;
+    --emerald:#0F6F5C;
+    --cream-ink:#FBF7EE;
+    --muted:#5B564C;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--sand);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.08;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.04em;
+  }
+
+  a{color:inherit; text-decoration:none;}
+  img,svg{display:block; max-width:100%;}
+  ul{list-style:none;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- Star signature element ---------- */
+  .star{
+    display:inline-block;
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(245,238,225,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(27,27,24,0.08);
+  }
+
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 32px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.28rem;
+    color:var(--ink);
+  }
+
+  .logo .star svg{width:22px; height:22px;}
+
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:36px;
+  }
+
+  .nav-links a{
+    font-size:0.94rem;
+    font-weight:600;
+    color:var(--ink);
+    position:relative;
+    padding-bottom:4px;
+  }
+  .nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:0;
+    width:0%;
+    height:2px;
+    background:var(--clay);
+    transition:width 0.25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 22px;
+    border-radius:3px;
+    font-weight:700;
+    font-size:0.92rem;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform 0.2s ease, background 0.2s ease, border-color .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn:focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+
+  .btn-clay{
+    background:var(--clay);
+    color:var(--cream-ink);
+  }
+  .btn-clay:hover{background:var(--clay-dark);}
+
+  .btn-outline{
+    background:transparent;
+    border-color:rgba(251,247,238,0.4);
+    color:var(--cream-ink);
+  }
+  .btn-outline:hover{border-color:var(--gold); color:var(--gold);}
+
+  .btn-ghost-dark{
+    background:transparent;
+    border-color:rgba(27,27,24,0.25);
+    color:var(--ink);
+  }
+  .btn-ghost-dark:hover{border-color:var(--clay); color:var(--clay);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:radial-gradient(ellipse 120% 90% at 50% -10%, #24406b 0%, var(--indigo) 55%, #0F1A30 100%);
+    color:var(--cream-ink);
+    display:flex;
+    align-items:center;
+    padding-top:96px;
+    overflow:hidden;
+  }
+
+  #star-field{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    opacity:0.9;
+  }
+
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    max-width:1180px;
+    margin:0 auto;
+    padding:64px 32px 96px;
+    width:100%;
+  }
+
+  .eyebrow{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.82rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:26px;
+  }
+  .eyebrow .arabic{
+    font-family:'Fraunces', serif;
+    text-transform:none;
+    letter-spacing:0;
+    color:var(--cream-ink);
+    opacity:0.8;
+    font-size:0.95rem;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px; height:1px;
+    background:var(--gold);
+  }
+
+  .hero h1{
+    font-size:clamp(2.6rem, 5.6vw, 4.6rem);
+    max-width:16ch;
+    font-weight:600;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--gold);
+  }
+
+  .hero p.lede{
+    margin-top:26px;
+    max-width:46ch;
+    font-size:1.15rem;
+    color:#D8DEEA;
+    font-weight:400;
+  }
+
+  .hero-cta{
+    display:flex;
+    gap:16px;
+    margin-top:40px;
+    flex-wrap:wrap;
+  }
+
+  .hero-meta{
+    margin-top:64px;
+    display:flex;
+    gap:40px;
+    flex-wrap:wrap;
+    padding-top:28px;
+    border-top:1px solid rgba(251,247,238,0.14);
+    max-width:640px;
+  }
+  .hero-meta div span{
+    display:block;
+  }
+  .hero-meta .num{
+    font-family:'Fraunces', serif;
+    font-size:1.7rem;
+    color:var(--cream-ink);
+  }
+  .hero-meta .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.76rem;
+    color:#9FA9BF;
+    margin-top:4px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+  }
+
+  /* ---------- star divider strip ---------- */
+  .star-strip{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:22px;
+    padding:22px 0;
+    background:var(--sand-dark);
+  }
+  .star-strip svg{width:14px; height:14px; opacity:0.55;}
+  .star-strip svg:nth-child(3n+1){opacity:0.9;}
+
+  /* ---------- Section shell ---------- */
+  section{padding:120px 0;}
+  .section-head{
+    max-width:640px;
+    margin-bottom:64px;
+  }
+  .section-head .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--clay);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .section-head .tag svg{width:12px; height:12px;}
+  .section-head h2{
+    font-size:clamp(1.9rem, 3.4vw, 2.7rem);
+  }
+  .section-head p{
+    margin-top:18px;
+    color:var(--muted);
+    font-size:1.05rem;
+    max-width:52ch;
+  }
+
+  /* ---------- Features ---------- */
+  .features{background:var(--sand);}
+  .feature-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:1px;
+    background:rgba(27,27,24,0.1);
+    border:1px solid rgba(27,27,24,0.1);
+  }
+  .feature-card{
+    background:var(--sand);
+    padding:44px 40px;
+    transition:background 0.25s ease;
+  }
+  .feature-card:hover{background:var(--cream-ink);}
+  .feature-card .marker{
+    width:34px; height:34px;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:22px;
+  }
+  .feature-card .marker svg{width:22px; height:22px; color:var(--clay);}
+  .feature-card h3{
+    font-size:1.28rem;
+    margin-bottom:12px;
+  }
+  .feature-card p{
+    color:var(--muted);
+    font-size:0.98rem;
+    max-width:38ch;
+  }
+  .feature-card .tongue{
+    display:inline-block;
+    margin-top:16px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    padding:4px 10px;
+    border-radius:20px;
+    background:rgba(15,111,92,0.1);
+    color:var(--emerald);
+  }
+
+  /* ---------- Product showcase ---------- */
+  .showcase{background:var(--cream-ink); border-top:1px solid rgba(27,27,24,0.08); border-bottom:1px solid rgba(27,27,24,0.08);}
+  .showcase-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:72px;
+    align-items:center;
+  }
+  .showcase-copy h2{font-size:clamp(1.9rem,3.4vw,2.5rem); margin-bottom:20px;}
+  .showcase-copy p{color:var(--muted); font-size:1.05rem; margin-bottom:28px; max-width:44ch;}
+  .showcase-list li{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    margin-bottom:16px;
+    font-size:0.98rem;
+  }
+  .showcase-list svg{width:16px; height:16px; margin-top:4px; flex-shrink:0; color:var(--emerald);}
+
+  .mockup{
+    background:var(--indigo);
+    border-radius:6px;
+    padding:26px;
+    box-shadow:0 30px 60px -20px rgba(22,35,63,0.45);
+  }
+  .mockup-head{
+    display:flex;
+    gap:8px;
+    margin-bottom:20px;
+  }
+  .mockup-head span{width:9px; height:9px; border-radius:50%; background:rgba(251,247,238,0.25);}
+  .chat-row{
+    display:flex;
+    margin-bottom:14px;
+  }
+  .chat-row.user{justify-content:flex-end;}
+  .bubble{
+    max-width:78%;
+    padding:12px 16px;
+    border-radius:12px;
+    font-size:0.92rem;
+    line-height:1.5;
+  }
+  .chat-row.user .bubble{
+    background:var(--gold);
+    color:var(--indigo);
+    border-bottom-right-radius:2px;
+    font-weight:600;
+  }
+  .chat-row.ai .bubble{
+    background:var(--indigo-light);
+    color:var(--cream-ink);
+    border-bottom-left-radius:2px;
+  }
+  .bubble .tag{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.66rem;
+    opacity:0.6;
+    margin-bottom:5px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+  }
+
+  /* ---------- Testimonial ---------- */
+  .testimonial{
+    background:var(--indigo);
+    color:var(--cream-ink);
+    position:relative;
+    overflow:hidden;
+  }
+  .testimonial .wrap{
+    max-width:800px;
+    text-align:center;
+    position:relative;
+    z-index:2;
+  }
+  .testimonial svg.quote-star{
+    width:34px; height:34px;
+    color:var(--gold);
+    margin:0 auto 32px;
+  }
+  .testimonial blockquote{
+    font-family:'Fraunces', serif;
+    font-weight:400;
+    font-size:clamp(1.5rem, 2.6vw, 2.1rem);
+    line-height:1.4;
+  }
+  .testimonial .attrib{
+    margin-top:32px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.82rem;
+    color:#9FA9BF;
+    letter-spacing:0.03em;
+  }
+  .testimonial .attrib strong{color:var(--cream-ink);}
+
+  /* ---------- CTA / waitlist ---------- */
+  .cta-section{background:var(--sand);}
+  .cta-box{
+    background:var(--clay);
+    border-radius:8px;
+    padding:72px 56px;
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:56px;
+    align-items:center;
+    color:var(--cream-ink);
+    position:relative;
+    overflow:hidden;
+  }
+  .cta-box h2{font-size:clamp(1.8rem,3vw,2.4rem); color:var(--cream-ink);}
+  .cta-box p{margin-top:16px; color:rgba(251,247,238,0.85); max-width:40ch;}
+  .cta-form{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .cta-form .row{
+    display:flex;
+    gap:10px;
+  }
+  .cta-form input{
+    flex:1;
+    padding:14px 16px;
+    border-radius:3px;
+    border:1px solid rgba(251,247,238,0.3);
+    background:rgba(251,247,238,0.08);
+    color:var(--cream-ink);
+    font-family:'Manrope', sans-serif;
+    font-size:0.95rem;
+  }
+  .cta-form input::placeholder{color:rgba(251,247,238,0.55);}
+  .cta-form input:focus-visible{outline:2px solid var(--cream-ink); outline-offset:2px;}
+  .cta-form .fine{
+    font-size:0.8rem;
+    color:rgba(251,247,238,0.65);
+  }
+  .cta-form button{
+    background:var(--indigo);
+    color:var(--cream-ink);
+    border:none;
+    padding:14px 20px;
+    border-radius:3px;
+    font-weight:700;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .cta-form button:hover{background:#0F1A30;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--indigo);
+    color:#9FA9BF;
+    padding-top:0;
+  }
+  .footer-strip{
+    height:34px;
+    background-image:repeating-linear-gradient(90deg, transparent 0 10px);
+  }
+  .footer-inner{
+    padding:64px 32px 40px;
+    max-width:1180px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:40px;
+  }
+  footer .logo{color:var(--cream-ink);}
+  footer .footer-desc{margin-top:16px; font-size:0.92rem; max-width:32ch; color:#8892A8;}
+  footer h4{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.76rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:#6E7998;
+    margin-bottom:18px;
+    font-weight:500;
+  }
+  footer ul li{margin-bottom:10px;}
+  footer ul li a{font-size:0.92rem; color:#C4CADB;}
+  footer ul li a:hover{color:var(--gold);}
+  .footer-bottom{
+    border-top:1px solid rgba(251,247,238,0.1);
+    padding:24px 32px 32px;
+    max-width:1180px;
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    font-size:0.82rem;
+    color:#6E7998;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+
+  /* ---------- Reveal animation ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none; transition:none;}
+    #star-field .pt{animation:none !important;}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .feature-grid{grid-template-columns:1fr;}
+    .showcase-grid{grid-template-columns:1fr; gap:44px;}
+    .cta-box{grid-template-columns:1fr; padding:44px 28px;}
+    .footer-inner{grid-template-columns:1fr 1fr; gap:32px;}
+    .hero-meta{gap:28px;}
+  }
+  @media (max-width:520px){
+    .footer-inner{grid-template-columns:1fr;}
+    .cta-form .row{flex-direction:column;}
+    section{padding:80px 0;}
+  }
+</style>
+</head>
+<body>
+
+<!-- reusable star icon templates via inline SVG each time (keeps single-file, no defs fuss) -->
+
+<header>
+  <nav>
+    <a href="#" class="logo">
+      <span class="star">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+      </span>
+      AtlasEdu AI
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#product">How it works</a>
+      <a href="#schools">For schools</a>
+    </div>
+    <a href="#waitlist" class="btn btn-clay">Get early access</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <svg id="star-field" viewBox="0 0 1180 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="hero-inner">
+    <div class="eyebrow">
+      AI EDUCATION, MADE IN MOROCCO
+      <span class="arabic">من الأطلس إلى العالم</span>
+    </div>
+    <h1>Learning that speaks <em>your</em> Morocco.</h1>
+    <p class="lede">AtlasEdu AI is a tutor that moves fluidly between Darija, French and Fus'ha — built on the national curriculum, and built to work even when the connection doesn't.</p>
+    <div class="hero-cta">
+      <a href="#waitlist" class="btn btn-clay">Join the pilot</a>
+      <a href="#product" class="btn btn-outline">See it in action</a>
+    </div>
+    <div class="hero-meta">
+      <div>
+        <span class="num mono">3</span>
+        <span class="label">languages, one tutor</span>
+      </div>
+      <div>
+        <span class="num mono">12</span>
+        <span class="label">regions in pilot</span>
+      </div>
+      <div>
+        <span class="num mono">100%</span>
+        <span class="label">aligned to Ministry curriculum</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="star-strip" aria-hidden="true" id="star-strip"></div>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="tag">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+        Why it's different
+      </div>
+      <h2>Built for how Morocco actually learns</h2>
+      <p>Most ed-tech is translated. AtlasEdu AI is designed from the classroom outward — for the way Moroccan students actually speak, study and connect.</p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card reveal">
+        <div class="marker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16M4 12h10M4 19h13"/></svg>
+        </div>
+        <h3>Fluent in Darija, at home in French</h3>
+        <p>Students ask questions the way they'd ask a classmate — switching between Darija and French mid-sentence. The tutor follows, and answers the same way.</p>
+        <span class="tongue">Darija · Français · العربية</span>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="marker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V6a2 2 0 0 1 2-2h9l5 5v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M14 4v5h5"/></svg>
+        </div>
+        <h3>Mapped to the national program</h3>
+        <p>Every lesson traces back to the Ministry of Education curriculum, year by year — from collège through the baccalauréat, in the science and literary tracks alike.</p>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="marker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a5 5 0 0 0-5 5c0 3 2 4 2 7v1h6v-1c0-3 2-4 2-7a5 5 0 0 0-5-5Z"/><path d="M10 20h4M11 22h2"/></svg>
+        </div>
+        <h3>Works where the signal doesn't</h3>
+        <p>Lessons download once and run fully offline — built for the douars and small towns where connectivity is the exception, not the rule. Progress syncs the moment you're back online.</p>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="marker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+        </div>
+        <h3>A clear view, for teachers</h3>
+        <p>Dashboards in Arabic or French show exactly where a class is struggling — by chapter, by student, by skill — so class time goes where it's needed most.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="showcase" id="product">
+  <div class="wrap">
+    <div class="showcase-grid">
+      <div class="showcase-copy reveal">
+        <h2>One tutor, however you ask</h2>
+        <p>No menus to translate, no mode to switch. A student in Fès and a student in Errachidia get the same patient, curriculum-true explanation — in their own words.</p>
+        <ul class="showcase-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+            Understands mixed Darija–French questions, not just standard Arabic
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+            Shows its working, step by step, the way a teacher would on the board
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+            Flags exactly which chapter and skill a question maps to
+          </li>
+        </ul>
+      </div>
+      <div class="mockup reveal">
+        <div class="mockup-head">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="chat-row user">
+          <div class="bubble">
+            <span class="tag">Student · 2nde Bac SM</span>
+            ma fhemtch kifach kanhesbo la dérivée dial hadi, wach momkin tshrahli b darija?
+          </div>
+        </div>
+        <div class="chat-row ai">
+          <div class="bubble">
+            <span class="tag">AtlasEdu AI</span>
+            Wakha, ghadi ndiro biha rwina rwina. Bda men la définition dial f'(x), mn ba3d nchofo règle dial produit li khddamtiha hna...
+          </div>
+        </div>
+        <div class="chat-row user">
+          <div class="bubble">
+            <span class="tag">Student</span>
+            ah dakchi li khasni, merci bezzaf 🙏
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial" id="schools">
+  <div class="wrap reveal">
+    <svg class="quote-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+    <blockquote>"My students finally ask questions in class the way they ask them at home. That's when I knew this wasn't just another platform we'd try for a term and drop."</blockquote>
+    <p class="attrib"><strong>Sanae Bennani</strong> — physics teacher, pilot school in Béni Mellal</p>
+  </div>
+</section>
+
+<section class="cta-section" id="waitlist">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div>
+        <h2>Bring the pilot to your school</h2>
+        <p>We're onboarding schools and families across Morocco's twelve regions through the end of this year. Leave your details and we'll reach out with next steps.</p>
+      </div>
+      <form class="cta-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='You\'re on the list ✓';">
+        <div class="row">
+          <input type="text" placeholder="Full name" required>
+        </div>
+        <div class="row">
+          <input type="email" placeholder="Email address" required>
+          <button type="submit">Join waitlist</button>
+        </div>
+        <span class="fine">Student, parent, or school — everyone's welcome. No spam, ever.</span>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="#" class="logo">
+        <span class="star">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+        </span>
+        AtlasEdu AI
+      </a>
+      <p class="footer-desc">An AI tutor built in Morocco, for Moroccan classrooms — from the Rif to the Sahara.</p>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#product">How it works</a></li>
+        <li><a href="#waitlist">Pricing</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#schools">For schools</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">hello@atlasedu.ai</a></li>
+        <li><a href="#">Casablanca, Morocco</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 AtlasEdu AI. All rights reserved.</span>
+    <span>Made with 🫒 in Morocco</span>
+  </div>
+</footer>
+
+<script>
+  // Build the star-strip divider
+  (function(){
+    const strip = document.getElementById('star-strip');
+    const svgStar = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>';
+    for(let i=0;i<15;i++){ strip.insertAdjacentHTML('beforeend', svgStar); }
+  })();
+
+  // Build the hero star field — tessellating 8-point stars, staggered fade-in
+  (function(){
+    const svg = document.getElementById('star-field');
+    const ns = "http://www.w3.org/2000/svg";
+    const colors = ['#D9A441', '#BF4E30', '#3A5586'];
+    const cols = 13, rows = 9;
+    const spacingX = 1180/cols, spacingY = 800/rows;
+    let i = 0;
+    for(let r=0;r<rows;r++){
+      for(let c=0;c<cols;c++){
+        if(Math.random() > 0.4) continue; // sparse scatter
+        const cx = c*spacingX + (r%2 ? spacingX/2 : 0) + (Math.random()*20-10);
+        const cy = r*spacingY + (Math.random()*20-10);
+        const size = 4 + Math.random()*10;
+        const color = colors[Math.floor(Math.random()*colors.length)];
+        const g = document.createElementNS(ns,'g');
+        g.setAttribute('class','pt');
+        g.setAttribute('transform', `translate(${cx},${cy}) scale(${size/24})`);
+        g.setAttribute('fill', color);
+        g.style.opacity = '0';
+        g.style.animation = `starIn 1s ease forwards`;
+        g.style.animationDelay = (Math.random()*1.8) + 's';
+        const path = document.createElementNS(ns,'path');
+        path.setAttribute('d','M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z');
+        g.appendChild(path);
+        svg.appendChild(g);
+        i++;
+      }
+    }
+    const style = document.createElement('style');
+    style.textContent = `@keyframes starIn{from{opacity:0; transform-origin:center; }to{opacity:0.5;}} #star-field .pt{ }`;
+    document.head.appendChild(style);
+  })();
+
+  // Scroll reveal
+  (function(){
+    const items = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, {threshold:0.15});
+    items.forEach(el=>obs.observe(el));
+  })();
+</script>
+
+</body>
+</html>
